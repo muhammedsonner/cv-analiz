@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV Is Ilani Eslestirme</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fb; color: #1f2937; }
+    main { max-width: 1120px; margin: 32px auto; padding: 0 20px; }
+    header { margin-bottom: 20px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .subtitle { margin: 0; color: #526071; line-height: 1.45; }
+    form { background: white; border: 1px solid #d8dee9; border-radius: 8px; padding: 20px; }
+    label { display: block; font-weight: 700; margin: 14px 0 6px; }
+    textarea { width: 100%; min-height: 180px; resize: vertical; }
+    textarea, select, input[type=file] { border: 1px solid #b8c0cc; border-radius: 6px; padding: 10px; font-size: 14px; box-sizing: border-box; }
+    button { margin-top: 16px; background: #0f766e; color: white; border: 0; border-radius: 6px; padding: 11px 16px; font-weight: 700; cursor: pointer; }
+    .hint { font-size: 13px; color: #526071; margin-top: 8px; }
+    .error { margin-top: 16px; background: #fee2e2; border: 1px solid #fca5a5; padding: 12px; border-radius: 6px; }
+    .table-wrap { margin-top: 24px; overflow-x: auto; background: white; border: 1px solid #d8dee9; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #eef2f7; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CV ve Is Ilani Eslestirme Sistemi</h1>
+      <p class="subtitle">TF-IDF, SBERT ve beceri ortusmesine gore adaylari siralar.</p>
+    </header>
+
+    <form method="post" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="score">
+      <label for="job_text">Is ilani metni</label>
+      <textarea id="job_text" name="job_text">{{ job_text }}</textarea>
+
+      <label for="required_skills">Zorunlu beceriler</label>
+      <textarea id="required_skills" name="required_skills" style="min-height: 80px;" placeholder="Ornek: Flutter, Firebase, PostgreSQL, responsive design">{{ required_skills }}</textarea>
+      <div class="hint">Bos birakirsan sistem is ilanindan beceri adaylarini otomatik yakalamaya calisir.</div>
+
+      <label for="resumes_csv">CV CSV dosyasi</label>
+      <input id="resumes_csv" name="resumes_csv" type="file" accept=".csv">
+      <div class="hint">Demo icin <code>data/sample/resumes.csv</code> dosyasini yukleyebilirsin.</div>
+
+      <label for="method">Yontem</label>
+      <select id="method" name="method">
+        <option value="hybrid" {% if method == "hybrid" %}selected{% endif %}>Hybrid</option>
+        <option value="sbert" {% if method == "sbert" %}selected{% endif %}>SBERT</option>
+        <option value="tfidf" {% if method == "tfidf" %}selected{% endif %}>TF-IDF</option>
+      </select>
+      <div class="hint">{{ note }}</div>
+
+      <button type="submit">Adaylari Sirala</button>
+    </form>
+
+    <form method="post" enctype="multipart/form-data" style="margin-top: 18px;">
+      <input type="hidden" name="action" value="show_results">
+      <label for="results_csv">Colab results.csv dosyasi</label>
+      <input id="results_csv" name="results_csv" type="file" accept=".csv">
+      <div class="hint">Colab'da uretilen <code>results.csv</code> dosyasini yuklersen PC tekrar model calistirmadan sonucu gosterir.</div>
+      <button type="submit">Sonuc CSV Goster</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if table_html %}
+      <div class="table-wrap">{{ table_html|safe }}</div>
+    {% endif %}
+  </main>
+</body>
+</html>

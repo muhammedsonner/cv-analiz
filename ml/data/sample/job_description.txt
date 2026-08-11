@@ -1,0 +1,1 @@
+We are hiring a Junior Data Scientist. The candidate should know Python, SQL, machine learning, pandas, numpy and scikit-learn. Experience with NLP, BERT or sentence embeddings is a plus. The role includes cleaning data, building models and explaining results to business teams.

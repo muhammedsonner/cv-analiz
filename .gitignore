@@ -1,0 +1,11 @@
+ml/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results.csv
+ml/results.csv
+ml/data/raw/
+ml/data/processed/
+ml/models/
+web/node_modules/
+web/dist/
